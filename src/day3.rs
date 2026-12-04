@@ -1,4 +1,5 @@
 use std::fs;
+use std::time::SystemTime;
 
 struct Tree {
     x: usize,
@@ -6,6 +7,8 @@ struct Tree {
 }
 
 pub fn do_the_problem() {
+    let now= SystemTime::now();
+
     let input = fs::read_to_string("input/day3.txt").expect("Could not read input");
     let grid: Vec<String> = input.split("\n").map(|s| String::from(s.trim())).collect();
 
@@ -13,8 +16,7 @@ pub fn do_the_problem() {
     let mut trees: Vec<Tree> = Vec::new();
     for (y, line) in grid.iter().enumerate() {
         for (x, c) in line.chars().enumerate() {
-            if c != '#' {continue;}
-            trees.push(Tree{x: x, y: y});
+            if c == '#' {trees.push(Tree{x: x, y: y})};
         }
     }
 
@@ -52,7 +54,8 @@ pub fn do_the_problem() {
         }
     }
     
-    println!("Part 1: {total_one}");
-    println!("Part 2: {total_two}");
+    println!("Day 3 Part 1: {total_one}");
+    println!("Day 3 Part 2: {total_two}");
+    println!("Day 3 elapsed time: {}ms", now.elapsed().unwrap().as_millis());
 }
 
