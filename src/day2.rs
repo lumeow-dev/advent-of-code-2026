@@ -1,15 +1,19 @@
 use std::fs;
 
-pub fn do_the_problem() {
+pub fn do_the_problem() -> (i32, i32) {
+    let mut output = (0, 0);
+
     let input = fs::read_to_string("input/day2.txt").expect("Could not read file input");
 
-    print!("Part 1: {}\n", get_total_dist_based_on_program(&input));
+    output.0 = get_total_dist_based_on_program(&input);
 
     // Part 2. Really we just need to sort the input in the order rvbgyo and then do the exact same thing again
     let mut chars = input.chars().collect::<Vec<char>>();
     chars.sort_by(|a, b| nmod(colour(b) - 1, 6).cmp(&nmod(colour(a) - 1, 6)));
 
-    print!("Part 2: {}\n", get_total_dist_based_on_program(&String::from_iter(chars.iter())));
+    output.1 = get_total_dist_based_on_program(&String::from_iter(chars.iter()));
+
+    return output;
 }
 
 fn get_total_dist_based_on_program(input: &String) -> i32 {

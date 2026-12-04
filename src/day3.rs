@@ -1,13 +1,12 @@
 use std::fs;
-use std::time::SystemTime;
 
 struct Tree {
     x: usize,
     y: usize,
 }
 
-pub fn do_the_problem() {
-    let now= SystemTime::now();
+pub fn do_the_problem() -> (i32, i32) {
+    let mut output = (0, 0);
 
     let input = fs::read_to_string("input/day3.txt").expect("Could not read input");
     let grid: Vec<String> = input.split("\n").map(|s| String::from(s.trim())).collect();
@@ -19,9 +18,6 @@ pub fn do_the_problem() {
             if c == '#' {trees.push(Tree{x: x, y: y})};
         }
     }
-
-    let mut total_one = 0;
-    let mut total_two= 0;
 
     // For each pair of trees, check if there are corresponding trees in the two mirrored points.
     // Ignore if either of the mirrored points are out of bounds, or if they are not a tree
@@ -48,14 +44,12 @@ pub fn do_the_problem() {
             };
 
             if bottom_left == '#' && bottom_right == '#' {
-                total_two += 1;
-                if tree_one.y == tree_two.y {total_one += 1};
+                output.1 += 1;
+                if tree_one.y == tree_two.y {output.0 += 1};
             }
         }
     }
     
-    println!("Day 3 Part 1: {total_one}");
-    println!("Day 3 Part 2: {total_two}");
-    println!("Day 3 elapsed time: {}ms", now.elapsed().unwrap().as_millis());
+    output
 }
 

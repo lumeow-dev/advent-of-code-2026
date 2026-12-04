@@ -1,20 +1,19 @@
 use std::fs;
 use std::time::SystemTime;
 
-pub fn do_the_problem() {
-    let now= SystemTime::now();
+pub fn do_the_problem() -> (i32, i32) {
+    let mut output = (0,0);
 
     let input = fs::read_to_string("input/day4.txt").expect("Could not read input");
     let barcodes: Vec<String> = input.split("\n").map(|n| String::from(n.trim())).collect();
 
-    let mut total = 0;
     for line in barcodes {
-        total += solve_barcode(&line);
+        output.0 += solve_barcode(&line);
     }
 
-    println!("Day 4 Part 1: {total}");
-    println!("Day 4 Part 2: {}", solve_barcode(&input.split("\n").map(|n| n.trim()).collect::<String>()));
-    println!("Day 4 elapsed time: {}ms", now.elapsed().unwrap().as_millis());
+    output.1 = solve_barcode(&input.split("\n").map(|n| n.trim()).collect::<String>());
+    
+    output
 }
 
 fn solve_barcode(barcode: &String) -> i32 {

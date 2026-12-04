@@ -3,9 +3,26 @@ mod day2;
 mod day3;
 mod day4;
 
+use std::time::SystemTime;
+
 fn main() {
-    //day1::do_the_problem();
-    //day2::do_the_problem();
-    //day3::do_the_problem();
-    day4::do_the_problem();
+    for i in (1..=4) {
+        run_day(i);
+    }
+}
+
+fn run_day(day_number: i32) {
+    let now= SystemTime::now();
+    let solution = match day_number {
+        1 => day1::do_the_problem(),
+        2 => day2::do_the_problem(),
+        3 => day3::do_the_problem(),
+        4 => day4::do_the_problem(),
+        _ => {return;}
+    };
+
+    println!("Day {day_number} part 1: {}", solution.0);
+    println!("Day {day_number} part 2: {}", solution.1);
+    println!("Day {day_number} elapsed time: {} micros", now.elapsed().unwrap().as_micros());
+
 }
