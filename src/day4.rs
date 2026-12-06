@@ -1,5 +1,4 @@
 use std::fs;
-use std::time::SystemTime;
 
 pub fn do_the_problem() -> (i32, i32) {
     let mut output = (0,0);

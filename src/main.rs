@@ -2,13 +2,16 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 use std::time::SystemTime;
 
 fn main() {
     for i in (1..=4) {
-        run_day(i);
+        //run_day(i);
     }
+
+    run_day(5);
 }
 
 fn run_day(day_number: i32) {
@@ -18,6 +21,7 @@ fn run_day(day_number: i32) {
         2 => day2::do_the_problem(),
         3 => day3::do_the_problem(),
         4 => day4::do_the_problem(),
+        5 => day5::do_the_problem(),
         _ => {return;}
     };
 
