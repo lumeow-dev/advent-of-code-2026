@@ -35,7 +35,7 @@ fn solve_barcode(barcode: &String) -> i32 {
             
             if solution[final_position] != '?' && solution[final_position] != c {continue 'new_size;}
 
-            // Yippee! Our solution is stil valid!
+            // Yippee! Our solution is still valid!
             solution[final_position] = c;
         }
 
@@ -43,5 +43,5 @@ fn solve_barcode(barcode: &String) -> i32 {
     }
 
     // This should be impossible to reach
-    return 0;
+    return barcode.len() as i32;
 }

@@ -35,35 +35,12 @@ pub fn do_the_problem() -> (i32, i32) {
     output
 }
 
-fn convert_to_manipulation_type(code: String) -> ManipulationType {
-    if code == "bksp" {
-        return ManipulationType::Backspace;
-    }
-    if code == "oct" {
-        return ManipulationType::Octal;
-    }
-    if code.contains("->") {
-        let A = String::from(code.chars().nth(0).expect("")).parse::<i32>().expect("");
-        let B = String::from(code.chars().nth(3).expect("")).parse::<i32>().expect("");
-        return ManipulationType::Transform(A, B);
-    }
-    if code.contains("*") {
-        return ManipulationType::Multiply(String::from(code.chars().nth(1).expect("Impossible")).parse::<i32>().expect("Impossible"));
-    }
-    if code.contains("/") {
-        return ManipulationType::Divide(String::from(code.chars().nth(1).expect("Impossible")).parse::<i32>().expect("Impossible"));
-    }
-    if code.parse::<i32>().is_ok() {
-        return ManipulationType::Append(code.parse::<i32>().expect("Literally impossible"));
-    }
-
-    panic!("Error, invalid code, could not determine manipulation type for");
-}
-
+// Depth first search through the graph of all possible numbers we can reach with a given set of manipulations
+// Stop exploring deeper if we have already reached a node (no need to double up on work!)
 fn explore(number: i32, manips: &Vec<ManipulationType>, set: &mut HashSet<i32>) {
 
-    if number >= 10000 {return;} // A number cannot contain more than 4 digits
-    if set.contains(&number) {return;} // If we have already explored this node, there is no need to continue
+    if number >= 10000 {return;}         // If this number is greater than 5 digits, there is no need to continue
+    if set.contains(&number) {return;}   // If we have already explored this node, there is no need to continue
 
     // This is a new node of the graph, so we need to explore all of the possible next steps :)
     set.insert(number);
@@ -129,4 +106,30 @@ fn octal(number: i32) -> i32 {
 
 fn backspace(number: i32) -> i32 {
     number / 10
+}
+
+// This might be THE worst parser in all of humanity </3
+fn convert_to_manipulation_type(code: String) -> ManipulationType {
+    if code == "bksp" {
+        return ManipulationType::Backspace;
+    }
+    if code == "oct" {
+        return ManipulationType::Octal;
+    }
+    if code.contains("->") {
+        let A = String::from(code.chars().nth(0).expect("")).parse::<i32>().expect("");
+        let B = String::from(code.chars().nth(3).expect("")).parse::<i32>().expect("");
+        return ManipulationType::Transform(A, B);
+    }
+    if code.contains("*") {
+        return ManipulationType::Multiply(String::from(code.chars().nth(1).expect("Impossible")).parse::<i32>().expect("Impossible"));
+    }
+    if code.contains("/") {
+        return ManipulationType::Divide(String::from(code.chars().nth(1).expect("Impossible")).parse::<i32>().expect("Impossible"));
+    }
+    if code.parse::<i32>().is_ok() {
+        return ManipulationType::Append(code.parse::<i32>().expect("Literally impossible"));
+    }
+
+    panic!("Error, invalid code, could not determine manipulation type for");
 }
