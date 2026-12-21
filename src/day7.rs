@@ -124,7 +124,7 @@ fn solve_name(start: String, nodes: &HashMap<String, Node>) -> Option<String> {
 
     
     // Solve the matrix
-    matrix.RREF()?;
+    matrix.RREF();
 
     return Some(format!("{}, {}", matrix.get_RREF_row(&start)?[(matrix.width-2) as usize], matrix.get_RREF_row(&start)?[(matrix.width-1) as usize]));
 }
@@ -388,7 +388,7 @@ impl Matrix {
 
     // divides a by the rows gcd
     fn lessen(&mut self, a: i32) -> Result<(), ()> {
-0        let mut least = gcd(self.get(a,0).ok_or(())?, self.get(a, 1).ok_or(())?);
+        let mut least = gcd(self.get(a,0).ok_or(())?, self.get(a, 1).ok_or(())?);
         
         let width = self.width;
         for i in 2..width {
