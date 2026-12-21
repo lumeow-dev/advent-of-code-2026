@@ -1,16 +1,18 @@
 use std::fs;
 
-pub fn do_the_problem() -> (i32, i32) {
-    let mut output = (0,0);
+pub fn do_the_problem() -> (String, String) {
+    let mut output = (String::new(), String::new());
 
     let input = fs::read_to_string("input/day4.txt").expect("Could not read input");
     let barcodes: Vec<String> = input.split("\n").map(|n| String::from(n.trim())).collect();
 
+    let mut sum = 0;
     for line in barcodes {
-        output.0 += solve_barcode(&line);
+        sum += solve_barcode(&line);
     }
-
-    output.1 = solve_barcode(&input.split("\n").map(|n| n.trim()).collect::<String>());
+    output.0 = sum.to_string();
+    
+    output.1 = solve_barcode(&input.split("\n").map(|n| n.trim()).collect::<String>()).to_string();
     
     output
 }

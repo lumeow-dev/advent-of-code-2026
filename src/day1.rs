@@ -5,8 +5,8 @@ struct NumberCount {
     count: i32,
 }
 
-pub fn do_the_problem() -> (i32, i32) {
-    let mut output = (0, 0);
+pub fn do_the_problem() -> (String, String) {
+    let mut output = (String::new(), String::new());
 
     let input = fs::read_to_string("input/day1.txt")
         .expect("Unable to read input file");
@@ -28,11 +28,11 @@ pub fn do_the_problem() -> (i32, i32) {
     }
 
     counts.sort_by(|a, b| b.count.cmp(&a.count));
-    output.0 = counts.get(0).expect("index 0 does not exist").number * counts.get(1).expect("index 1 does not exist").number * counts.get(2).expect("index 2 does not exist").number;
+    output.0 = (counts.get(0).expect("index 0 does not exist").number * counts.get(1).expect("index 1 does not exist").number * counts.get(2).expect("index 2 does not exist").number).to_string();
 
     // Part 2
     counts.reverse();
-    output.1 = counts.get(0).expect("index 0 does not exist").number * counts.get(1).expect("index 1 does not exist").number * counts.get(2).expect("index 2 does not exist").number;
+    output.1 = (counts.get(0).expect("index 0 does not exist").number * counts.get(1).expect("index 1 does not exist").number * counts.get(2).expect("index 2 does not exist").number).to_string();
 
     output
 }

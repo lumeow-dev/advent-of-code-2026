@@ -1,4 +1,4 @@
-use std::{collections::{HashMap, HashSet, VecDeque}, fs};
+use std::{collections::{HashMap, HashSet}, fs};
 
 struct Node {
     id: i32,
@@ -8,8 +8,8 @@ struct Node {
     special_index: i32,
 }
 
-pub fn do_the_problem() -> (i32, i32) {
-    let mut output = (0, 0);
+pub fn do_the_problem() -> (String, String) {
+    let mut output: (String, String) = (String::from(""), String::from(""));
 
     // Parse the input into a graph
     let input = fs::read_to_string("input/day6.txt").expect("Could not read input");
@@ -33,12 +33,17 @@ pub fn do_the_problem() -> (i32, i32) {
     // Now that we have all of the lights, we will now properly position them by spiraling inwards
     let mut corner = find_corner(&graph).expect("Could not find corner");
     let mut pos = (-20, -20);
+    let mut last_corner = -1;
     loop {
-        corner = circular(corner, &mut graph, &mut pos);
+        corner = ringular(corner, &mut graph, &mut pos);
         if corner == -1 {
             break;
         }
+        last_corner = corner;
     }
+
+    // Part 1
+    output.0 = last_corner.to_string();
 
     // Now that we have all the proper x,y pairs, we will search through the 8 combinations of rotations and flips
     // Until we find a displacement that matches the problem description
@@ -59,11 +64,12 @@ pub fn do_the_problem() -> (i32, i32) {
         flip(&mut graph);
     }
 
-    // Apply the proper displacement and output the new location of light 2026
+    // Apply the proper displacement
     displace(&mut graph, displacement);
-    let twenty_twenty_six = graph.get(&2026).expect("");
-    println!("2026: {},{}", twenty_twenty_six.x, twenty_twenty_six.y);
 
+
+    let tts = graph.get(&2026).expect("");
+    output.1 = format!("{},{}", tts.x, tts.y);
     output
 }
 
@@ -86,7 +92,7 @@ fn get_displacement(graph: &HashMap<i32, Node>) -> Option<(i32, i32)> {
 }
 
 // Returns the next starting corner, or -1 when we have reached the end
-fn circular(starting_corner: i32, graph: &mut HashMap<i32, Node>, pos: &mut(i32, i32)) -> i32 {
+fn ringular(starting_corner: i32, graph: &mut HashMap<i32, Node>, pos: &mut(i32, i32)) -> i32 {
     // Basically a base case. Returns -1 when we are at the center
     if graph.get(&starting_corner).expect("").connections.len() == 0 {
         return -1;
@@ -159,8 +165,8 @@ fn circular(starting_corner: i32, graph: &mut HashMap<i32, Node>, pos: &mut(i32,
     new_corner
 }
 
-// Takes in two nodes and either adds a connection between them or removes them
-// Also instantiates the nodes with default values if they are not present
+// Takes in two nodes and either adds a connection between them or removes them based on insert = true or false
+// Also, instantiates nodes with default values if they are not present in the graph
 fn manipulate_edge(a: i32, b: i32, graph: &mut HashMap<i32, Node>, insert: bool) {
     if !graph.contains_key(&a) {
         graph.insert(a, Node{id: a, x: -1, y: -1, connections: HashSet::new(), special_index: -1});
@@ -218,5 +224,3 @@ fn find_corner(graph: &HashMap<i32, Node>) -> Option<i32> {
 
     return None;
 }
-
-

@@ -5,8 +5,8 @@ struct Tree {
     y: usize,
 }
 
-pub fn do_the_problem() -> (i32, i32) {
-    let mut output = (0, 0);
+pub fn do_the_problem() -> (String, String) {
+    let mut output = (String::new(), String::new());
 
     let input = fs::read_to_string("input/day3.txt").expect("Could not read input");
     let grid: Vec<String> = input.split("\n").map(|s| String::from(s.trim())).collect();
@@ -19,6 +19,8 @@ pub fn do_the_problem() -> (i32, i32) {
         }
     }
 
+    let mut sum_1 = 0;
+    let mut sum_2 = 0;
     // For each pair of trees, check if there are corresponding trees in the two mirrored points.
     // Ignore if either of the mirrored points are out of bounds, or if they are not a tree
     // If the two trees are on the same y level, they count for both part 1 and 2
@@ -44,12 +46,14 @@ pub fn do_the_problem() -> (i32, i32) {
             };
 
             if bottom_left == '#' && bottom_right == '#' {
-                output.1 += 1;
-                if tree_one.y == tree_two.y {output.0 += 1};
+                sum_2 += 1;
+                if tree_one.y == tree_two.y {sum_1 += 1};
             }
         }
     }
     
+    output.0 = sum_1.to_string();
+    output.1 = sum_2.to_string();
     output
 }
 
