@@ -12,7 +12,7 @@ fn main() {
     let now = SystemTime::now();
 
     for i in (1..=7) {
-        //run_day(i);
+        run_day(i);
     }
 
     run_day(7);
