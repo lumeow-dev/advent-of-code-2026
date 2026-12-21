@@ -22,6 +22,14 @@ struct Node {
 }
 
 pub fn do_the_problem() -> (String, String) {
+
+    let mut code_working: bool = false;
+
+    if !code_working {
+        code_working = true;
+    }
+
+
     let mut output = (String::new(), String::new());
     
     let input = fs::read_to_string("input/day7.txt").expect("Could not read input");
@@ -59,10 +67,10 @@ fn solve_name(start: String, nodes: &HashMap<String, Node>) {
     let mut frontier: Vec<String> = vec![start.clone()];
     let mut matrix_info: HashSet<(Info)> = HashSet::new();
 
+    let mut length = 0;
     while let Some(curr) = frontier.pop() {
-        explored_names.insert(curr.clone());
-        let Some(curr_node) = nodes.get(&curr) else {continue};
 
+        let Some(curr_node) = nodes.get(&curr) else {continue};
         for rule in &curr_node.rules {
             matrix_info.insert(rule.clone());
             match rule {
@@ -80,6 +88,8 @@ fn solve_name(start: String, nodes: &HashMap<String, Node>) {
                 }
             }
         }
+        length += 1;
+        //if length > 50 {break;}
     } 
 
     // Construct a matrix using all of these rules and names
@@ -116,11 +126,11 @@ fn solve_name(start: String, nodes: &HashMap<String, Node>) {
 
     
     // Solve the matrix
-    matrix.REF();
-    matrix.print();
+    matrix.RREF();
+    //matrix.print();
     
     println!("Matrix: width: {}, height: {}", matrix.width, matrix.height);
-    println!("Names: {:?} also {}", explored_names, explored_names.len());
+    //println!("Names: {:?} also {}", explored_names, explored_names.len());
     println!("Meow {:?}", matrix.get_RREF_row(&start));
 
     // Solve the free variables
@@ -169,7 +179,6 @@ impl Matrix {
     }
 
     fn REF(&mut self) -> Result<(), ()> {
-        self.print();
         let mut top = 0;
         let height = self.height;
         let width = self.width;
@@ -184,7 +193,7 @@ impl Matrix {
                     break;
                 } 
             }
-            if curr_row_index == -1 {println!("Empty column?"); continue;}
+            if curr_row_index == -1 {continue;}
 
             // Swap to top most position
             self.swap(curr_row_index, top);
@@ -222,7 +231,7 @@ impl Matrix {
         let height = self.height;
 
         for row in (0..height).rev() {
-            println!("Here");
+            //println!("Here");
             // Find first non zero value
             let mut leading_column = -1;
             for column in 0..width-2 {
@@ -232,12 +241,12 @@ impl Matrix {
                     break;
                 }
             }
-            if leading_column == -1 {println!("Zero row at {row}"); continue;}
+            if leading_column == -1 {continue;}
 
             let leading_value = self.get(row, leading_column).ok_or(())?;
             // Eliminate upwards
             for i in (0..row).rev() {
-                println!("Eliminating row {i}");
+                //println!("Eliminating row {i}");
                 let b = self.get(i, leading_column).ok_or(())?;
                 if b == 0 {continue;}
 
@@ -260,7 +269,7 @@ impl Matrix {
             self.lessen(row)?;
             // Make positive if leading value is zero
             if self.get(row, leading_column).ok_or(())?.signum() == -1 {
-                self.negate(leading_column)?;
+                self.negate(row)?;
             }
         }
 
@@ -310,7 +319,7 @@ impl Matrix {
 
     // a = a + b
     fn add_rows(&mut self, a: i32, b: i32) -> Result<(), ()> {
-        println!("Adding {a} by {b}");
+        //println!("Adding {a} by {b}");
         let width = self.width;
 
         let row_b = self.get_row(b).ok_or(())?.clone();
@@ -327,7 +336,7 @@ impl Matrix {
 
     // a = a - b
     fn sub_rows(&mut self, a: i32, b: i32) -> Result<(), ()> {
-        println!("Subbing {a} by {b}");
+        //println!("Subbing {a} by {b}");
         let width = self.width;
 
         let row_b = self.get_row(b).ok_or(())?.clone();
@@ -344,7 +353,7 @@ impl Matrix {
 
     // a = -a
     fn negate(&mut self, a: i32) -> Result<(), ()> {
-        println!("Negating row {a}");
+        //println!("Negating row {a}");
         let width = self.width;
         let mut row = self.get_row_mut(a).ok_or(())?;
         if row.len() != (width as usize) {return Err(())}
@@ -357,7 +366,7 @@ impl Matrix {
 
     // a = a * b 
     fn mult(&mut self, a: i32, multiplier: i32) -> Result<(), ()> {
-        println!("Multing {a} by {multiplier}");
+        //println!("Multing {a} by {multiplier}");
 
         if multiplier == 0 {return Ok(())}
         let width = self.width;
@@ -373,7 +382,7 @@ impl Matrix {
     // a = a / b
     // Only works if everything is perfectly divisible btw :) 
     fn div(&mut self, a: i32, divider: i32) -> Result<(), ()> {
-        println!("Dividing {a} by {divider}");
+        //println!("Dividing {a} by {divider}");
         if divider == 0 {return Ok(())}
 
         let width = self.width;
@@ -393,13 +402,13 @@ impl Matrix {
 
     // a = b, b = a
     fn swap(&mut self, a: i32, b: i32) {
-        println!("Swapping {a} and {b}");
+        //println!("Swapping {a} and {b}");
         self.matrix.swap(a as usize, b as usize);
     }
 
     // divides a by the rows gcd
     fn lessen(&mut self, a: i32) -> Result<(), ()> {
-        println!("Lessening {a}");
+        //println!("Lessening {a}");
         let mut least = gcd(self.get(a,0).ok_or(())?, self.get(a, 1).ok_or(())?);
         
         let width = self.width;
